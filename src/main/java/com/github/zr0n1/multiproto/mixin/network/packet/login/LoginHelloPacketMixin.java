@@ -30,7 +30,7 @@ public abstract class LoginHelloPacketMixin extends Packet {
 
     @Redirect(method = "write", at = @At(value = "FIELD", target = "Lnet/minecraft/network/packet/login/LoginHelloPacket;protocolVersion:I"))
     private int redirectProtocolVersion(LoginHelloPacket instance) {
-        return protocolVersion = ProtocolVersionManager.getVersion().version;
+        return protocolVersion = ProtocolVersionManager.getVersion().version();
     }
 
     @Inject(method = "read", at = @At(value = "INVOKE",

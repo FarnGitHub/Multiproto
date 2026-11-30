@@ -14,7 +14,7 @@ base {
 
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(17)
+        languageVersion = JavaLanguageVersion.of(21)
     }
 }
 
@@ -22,46 +22,44 @@ loom {
     if (project.hasProperty("accesswidener_name") && project.accesswidener_name.length() > 0) {
         accessWidenerPath = file("src/main/resources/${project.accesswidener_name}.accesswidener")
     }
-    mixin {
-        useLegacyMixinAp = false
-    }
 }
 
 repositories {
-    // Used for Babric Loom Extensions
-    maven {
-        name = "Babric"
-        url = "https://maven.glass-launcher.net/babric"
-    }
-
-    // Used for many dependencies
-    maven {
-        name = "Glass Releases"
-        url = "https://maven.glass-launcher.net/releases"
-    }
-
-    // Used for Snapshots
-    maven {
-        name = "Glass Snapshots"
-        url = "https://maven.glass-launcher.net/snapshots"
-    }
-
     // NyaRepo
     maven {
         name = "NyaRepo"
         url = "https://maven.fildand.cz/releases"
     }
 
-    // Used for a StationAPI dependency.
+    // MeowRepo
+    // Mirrors NyaRepo, does not have any geographic restrictions
+    maven {
+        name = "MeowRepo"
+        url = "https://maven.danygames2014.net/releases"
+    }
+
+    // Used for Babric Loom and Intermediary
+    maven {
+        name = "Babric"
+        url = "https://maven.glass-launcher.net/babric"
+    }
+
+    // Glass Maven Releases
+    maven {
+        name = "Glass Releases"
+        url = "https://maven.glass-launcher.net/releases"
+    }
+
+    // Glass Maven Snapshots
+    maven {
+        name = "Glass Snapshots"
+        url = "https://maven.glass-launcher.net/snapshots"
+    }
+
+    // Used for a net.jodah.typetools (StationAPI dependency)
     maven {
         name = "Froge Maven"
         url = "https://maven.minecraftforge.net/"
-    }
-
-    // Used for projects that do not have a maven repository, but do have a GitHub repository with working build scripts.
-    maven {
-        name = "Jitpack"
-        url = "https://jitpack.io"
     }
 
     // Modrinth Maven
@@ -78,9 +76,18 @@ repositories {
         }
     }
 
+    // Maven Central
     mavenCentral()
-}
 
+    // Used for projects that do not have a maven repository, but do have a GitHub repository with working build scripts.
+    maven {
+        name = "Jitpack"
+        url = "https://jitpack.io"
+    }
+
+    // Maven Local
+    mavenLocal()
+}
 
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
@@ -125,10 +132,43 @@ dependencies {
         }
     }
 
+    if (project.hasProperty("spawneggs_version")) {
+        modImplementation("net.danygames2014:spawneggs:${project.spawneggs_version}") {
+            transitive = false
+        }
+    }
+
+    if (project.hasProperty("bhcreative_version")) {
+        modImplementation("maven.modrinth:bh-creative:${project.bhcreative_version}-b1.7.3") {
+            transitive = false
+        }
+    }
+
+    if (project.hasProperty("accessoryapi_version")) {
+        modImplementation("maven.modrinth:accessory-api:${project.accessoryapi_version}") {
+            transitive = false
+        }
+    }
+
     if (project.hasProperty("whatsthis_version")) {
         modImplementation("net.danygames2014:WhatsThis:${project.whatsthis_version}") {
             transitive = false
         }
+    }
+
+    if (project.hasProperty("nyalib_version")) {
+        modImplementation("net.danygames2014:NyaLib:${project.nyalib_version}")
+    }
+
+    if (project.hasProperty("uniwrench_version")) {
+        modImplementation("net.danygames2014:UniWrench:${project.uniwrench_version}") {
+            transitive = false
+        }
+    }
+
+    // Runtime-Only Mods
+    if (project.hasProperty("debugutilities_version")) {
+        modRuntimeOnly("net.danygames2014:DebugUtilities:${project.debugutilities_version}")
     }
 
     if (project.hasProperty("retroauth_version")) {
@@ -147,9 +187,9 @@ dependencies {
         transitive = false
     }
 
-    modImplementation "maven.modrinth:cTg2WC1D:wHQvS6nF"
+    modCompileOnly("maven.modrinth:cTg2WC1D:wHQvS6nF")
 
-    implementation("com.github.GeyserMC:MCAuthLib:d9d773e5d50327c33898c65cd545a4f6ef3ba1b5") {
+    compileOnly("com.github.GeyserMC:MCAuthLib:d9d773e5d50327c33898c65cd545a4f6ef3ba1b5") {
         transitive false
     }
 }

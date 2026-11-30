@@ -1,18 +1,34 @@
 package com.github.zr0n1.multiproto.protocol;
 
+import org.jetbrains.annotations.NotNull;
+
 import java.util.SortedSet;
 import java.util.TreeSet;
 
 /**
  * Represents a Minecraft multiplayer protocol version.
+ *
+ * @param version     Protocol version number.
+ *                    (Example: {@code 14} for Beta 1.7 - Beta 1.7.3.)
+ * @param type        Version type.
+ * @param firstClient First client version number.
+ * @param lastClient  Last client version number.
  */
-public class ProtocolVersion implements Comparable<ProtocolVersion> {
+@SuppressWarnings("unused")
+public record ProtocolVersion(int version, Type type, String firstClient, String lastClient) implements Comparable<ProtocolVersion> {
 
     public static final SortedSet<ProtocolVersion> PROTOCOL_VERSIONS = new TreeSet<>();
-    public static final SortedSet<ProtocolVersion> ALPHA_PROTOCOL_VERSIONS = new TreeSet<>();
+    public static final SortedSet<ProtocolVersion> UBER_BUKKIT_PROTOCOL_VERSIONS = new TreeSet<>();
     public static final SortedSet<ProtocolVersion> BETA_PROTOCOL_VERSIONS = new TreeSet<>();
 
-    public static final ProtocolVersion UB_A126 =  new ProtocolVersion(2000, Type.UB_CLIENT, "1.2.6");
+    /**
+     * UberBukkit a1.2.6
+     */
+    public static final ProtocolVersion UB_A126 = new ProtocolVersion(2000, Type.UB_CLIENT, "1.2.6");
+    /**
+     * UberBukkit a1.1.2_01
+     */
+    public static final ProtocolVersion UB_A112 = new ProtocolVersion(1984, Type.UB_CLIENT, "1.1.2_01");
     /**
      * Beta 1.7 - Beta 1.7.3
      */
@@ -52,73 +68,6 @@ public class ProtocolVersion implements Comparable<ProtocolVersion> {
      */
     public static final ProtocolVersion BETA_INITIAL_7 = new ProtocolVersion(7, Type.BETA_INITIAL, "1.0", "1.1_01");
 
-//    /**
-//     * Alpha v1.2.3_05 - Alpha v1.2.6
-//     */
-//    public static final ProtocolVersion ALPHA_LATER_6 = new ProtocolVersion(6, Type.ALPHA_LATER,
-//            "1.2.3_05", "1.2.6");
-//
-//    /**
-//     * Alpha v1.2.3 - Alpha v1.2.3_04
-//     */
-//    public static final ProtocolVersion ALPHA_LATER_5 = new ProtocolVersion(5, Type.ALPHA_LATER,
-//            "1.2.3", "1.2.3_04");
-//
-//    /**
-//     * Alpha v1.2.2
-//     */
-//    public static final ProtocolVersion ALPHA_LATER_4 = new ProtocolVersion(4, Type.ALPHA_LATER,
-//            "1.2.2");
-//
-//    /**
-//     * Alpha v1.2.0 - Alpha v1.2.1_01
-//     */
-//    public static final ProtocolVersion ALPHA_LATER_3 = new ProtocolVersion(3, Type.ALPHA_LATER,
-//            "1.20", "1.2.1_01");
-//
-//    /**
-//     * Alpha v1.1.0 - Alpha v1.1.2_01
-//     */
-//    public static final ProtocolVersion ALPHA_2 = new ProtocolVersion(2, Type.ALPHA,
-//            "1.1.0", "1.1.2_01");
-//
-//    /**
-//     * Alpha v1.0.17 - Alpha v1.0.17_04
-//     */
-//    public static final ProtocolVersion ALPHA_1 = new ProtocolVersion(1, Type.ALPHA,
-//            "1.0.17", "1.0.17_04");
-//
-//    /**
-//     * Alpha v1.0.16 - Alpha v1.0.16_02
-//     */
-//    public static final ProtocolVersion ALPHA_INITIAL_14 = new ProtocolVersion(14, Type.ALPHA_INITIAL, "1.0.16",
-//            "1.0.16_02");
-//
-//    /**
-//     * Alpha v1.0.15 (First version with SMP!)
-//     */
-//    public static final ProtocolVersion ALPHA_INITIAL_13 = new ProtocolVersion(13, Type.ALPHA_INITIAL, "1.0.15");
-
-    /**
-     * Protocol version number.
-     * (Example: {@code 14} for Beta 1.7 - Beta 1.7.3.)
-     */
-    public final int version;
-    /**
-     * Version type.
-     *
-     * @see Type
-     */
-    public final Type type;
-    /**
-     * First client version number.
-     */
-    public final String firstClient;
-    /**
-     * Last client version number.
-     */
-    public final String lastClient;
-
     /**
      * @param version {@link #version}
      * @param type    {@link #type}
@@ -135,7 +84,7 @@ public class ProtocolVersion implements Comparable<ProtocolVersion> {
         this.firstClient = firstClient;
         this.lastClient = lastClient;
         PROTOCOL_VERSIONS.add(this);
-        if (type.alpha) ALPHA_PROTOCOL_VERSIONS.add(this);
+        if (type == Type.UB_CLIENT) UBER_BUKKIT_PROTOCOL_VERSIONS.add(this);
         else BETA_PROTOCOL_VERSIONS.add(this);
     }
 
@@ -160,14 +109,14 @@ public class ProtocolVersion implements Comparable<ProtocolVersion> {
     }
 
     private String name(String s, boolean abbreviate) {
-        if(isBukkitClient()) {
-            return (abbreviate ? "UB a" : "UberBukkit-Client Alpha ") + s;
+        if (isBukkitClient()) {
+            return (abbreviate ? "UB a" : "UberBukkit-Client Alpha v") + s;
         }
-        return (abbreviate ? type.shortLabel : type.label) + (abbreviate ? "" : " ") + (type.alpha && !abbreviate ? "v" : "") + s;
+        return (abbreviate ? type.shortLabel : type.label) + (abbreviate ? "" : " ") + s;
     }
 
     public String versionName() {
-        if(isBukkitClient()) {
+        if (isBukkitClient()) {
             return "Alpha " + lastClient;
         }
         return name(lastClient, false);
@@ -178,7 +127,7 @@ public class ProtocolVersion implements Comparable<ProtocolVersion> {
      * (Example: {@link #BETA_14} -> {@code "beta_14"})
      */
     @Override
-    public String toString() {
+    public @NotNull String toString() {
         return String.join("_", type.toString(), String.valueOf(version)).toLowerCase();
     }
 
@@ -204,40 +153,26 @@ public class ProtocolVersion implements Comparable<ProtocolVersion> {
      */
     public enum Type {
         /**
-         * Alpha v1.0.15 - Alpha v1.0.16_02.
-         */
-        ALPHA_INITIAL("Alpha", "a", true),
-        /**
-         * Alpha v1.0.17 - Alpha v1.1.2_01.
-         */
-        ALPHA("Alpha", "a", true),
-        /**
-         * Alpha v1.2.0 - v1.2.6.
-         */
-        ALPHA_LATER("Alpha", "a", true),
-        /**
          * Beta 1.0 - Beta 1.1_02.
          */
-        BETA_INITIAL("Beta", "b", false),
+        BETA_INITIAL("Beta", "b"),
         /**
          * Beta 1.2 - Beta 1.7.3.
          */
-        BETA("Beta", "b", false),
+        BETA("Beta", "b"),
         /**
          * UberBukkit Client
          */
-        UB_CLIENT("UberBukkit Client", "ub", false);
+        UB_CLIENT("UberBukkit Client", "ub");
 
         public final String label;
         public final String shortLabel;
         public final int majorVersion;
-        public final boolean alpha;
 
-        Type(String label, String shortLabel, boolean alpha) {
+        Type(String label, String shortLabel) {
             this.label = label;
             this.shortLabel = shortLabel;
             this.majorVersion = 1;
-            this.alpha = alpha;
         }
     }
 }

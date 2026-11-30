@@ -17,14 +17,16 @@ public class ConfigSavedListener implements PreConfigSavedListener {
         boolean translationParityA = oldValues.getBoolean("translationParity", true);
         boolean translationParityB = newValues.getBoolean("translationParity", false);
         if (source == EventStorage.EventSource.USER_SAVE) {
+            @SuppressWarnings("deprecation")
             Minecraft mc = (Minecraft) FabricLoader.getInstance().getGameInstance();
             if (textureParityA != textureParityB) {
                 Multiproto.config.textureParity = textureParityB;
                 mc.textureManager.reload();
+                if (mc.world != null) mc.worldRenderer.reload();
             }
             if (lightingParityA != lightingParityB && mc.isWorldRemote()) {
                 Multiproto.config.lightingParity = lightingParityB;
-                mc.worldRenderer.reload();
+                if (mc.world != null) mc.worldRenderer.reload();
             }
             if (translationParityA != translationParityB) {
                 Multiproto.config.translationParity = translationParityB;

@@ -1,35 +1,33 @@
 package farn.multiproto;
 
-import farn.multiproto.packet.BlockBreakingPacket;
-import net.minecraft.client.Minecraft;
-import net.minecraft.util.hit.HitResult;
-import net.minecraft.util.math.BlockPos;
-import org.lwjgl.opengl.GL11;
+import com.github.zr0n1.multiproto.Multiproto;
+import farn.multiproto.packet.Packet63Packet;
+import farn.multiproto.packet.ServerSoundPacket;
+import net.mine_diver.unsafeevents.listener.EventListener;
+import net.modificationstation.stationapi.api.client.event.texture.TextureRegisterEvent;
+import net.modificationstation.stationapi.api.client.texture.atlas.Atlases;
+import net.modificationstation.stationapi.api.client.texture.atlas.ExpandableAtlas;
+import net.modificationstation.stationapi.api.event.network.packet.PacketRegisterEvent;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-
+@SuppressWarnings("unused")
 public class UberBukkitClientHandler {
 
-    public static HashMap<BlockPos, BlockBreakingPacket> mpDigging = new HashMap<>();
+    public static int[] storageTexture = new int[6];
 
-    public static void render(Minecraft mc) {
-        if (!mpDigging.isEmpty()) {
-            ArrayList<BlockPos> col = new ArrayList<>(mpDigging.keySet());
-            for (BlockPos key : col) {
-                BlockBreakingPacket packet = mpDigging.get(key);
-
-                if (packet.timestamp + 1000L < System.currentTimeMillis() || mc.world.getBlockId(packet.x, packet.y, packet.z) == 0 || mc.player.getSquaredDistance(packet.x, packet.y, packet.z) > 64D) {
-                    mpDigging.remove(key);
-                    continue;
-                }
-
-                GL11.glDisable(GL11.GL_ALPHA_TEST);
-                HitResult mop = new HitResult(packet.x, packet.y, packet.z, packet.face, null);
-                mc.worldRenderer.renderBlockOutline(mc.player, mop, 0, null, packet.progress);
-                GL11.glEnable(GL11.GL_ALPHA_TEST);
-            }
-        }
+    @EventListener
+    public void registerPacket(PacketRegisterEvent event) {
+        event.register(62, true, false, ServerSoundPacket.class);
+        event.register(63, true, false, Packet63Packet.class);
     }
 
+    @EventListener
+    public void registerTextures(TextureRegisterEvent event) {
+        ExpandableAtlas terrain = Atlases.getTerrain();
+        storageTexture[0] = terrain.addTexture(Multiproto.NAMESPACE.id("block/steelBottom")).index;
+        storageTexture[1] = terrain.addTexture(Multiproto.NAMESPACE.id("block/steelSide")).index;
+        storageTexture[2] = terrain.addTexture(Multiproto.NAMESPACE.id("block/goldBottom")).index;
+        storageTexture[3] = terrain.addTexture(Multiproto.NAMESPACE.id("block/goldSide")).index;
+        storageTexture[4] = terrain.addTexture(Multiproto.NAMESPACE.id("block/diamondBottom")).index;
+        storageTexture[5] = terrain.addTexture(Multiproto.NAMESPACE.id("block/diamondSide")).index;
+    }
 }
