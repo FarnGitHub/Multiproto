@@ -2,17 +2,10 @@ package com.github.zr0n1.multiproto;
 
 import com.github.zr0n1.multiproto.parity.optional.TextureParityHelper;
 import com.github.zr0n1.multiproto.parity.optional.TranslationParityHelper;
-import farn.multiproto.biome.AlphaBiome;
-import farn.multiproto.biome.AlphaBiomeSource;
-import farn.multiproto.biome.ChosenBiomeColor;
-import net.fabricmc.api.EnvType;
 import net.fabricmc.loader.api.FabricLoader;
 import net.glasslauncher.mods.gcapi3.api.PreConfigSavedListener;
-import net.glasslauncher.mods.gcapi3.impl.EventStorage;
 import net.glasslauncher.mods.gcapi3.impl.GlassYamlFile;
 import net.minecraft.client.Minecraft;
-
-import java.io.IOException;
 
 public class ConfigSavedListener implements PreConfigSavedListener {
     @Override
