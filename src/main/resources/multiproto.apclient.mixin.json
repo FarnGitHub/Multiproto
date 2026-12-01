@@ -5,8 +5,8 @@
   "compatibilityLevel": "JAVA_17",
   "client": [
     "GameRendererMixin",
-    "a112.GrassBlockMixin",
-    "a112.SkyColorMixin",
+    "a112.OverWorldDimensionMixin",
+    "a112.DimensionStubMixin",
     "a112.StorageBlockMixin"
   ]
 

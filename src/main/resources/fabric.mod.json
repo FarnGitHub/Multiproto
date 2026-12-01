@@ -23,7 +23,7 @@
     "gcapi3": [
       "com.github.zr0n1.multiproto.Multiproto"
     ],
-    "gcapi:presave": [
+    "gcapi3:presave": [
       "com.github.zr0n1.multiproto.ConfigSavedListener"
     ]
   },

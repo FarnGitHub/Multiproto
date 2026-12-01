@@ -3,10 +3,9 @@ package com.github.zr0n1.multiproto.parity.optional;
 import com.github.zr0n1.multiproto.Multiproto;
 import com.github.zr0n1.multiproto.protocol.ProtocolVersion;
 import com.github.zr0n1.multiproto.protocol.ProtocolVersionManager;
-import net.fabricmc.loader.api.FabricLoader;
+import farn.multiproto.biome.AlphaBiomeSource;
 import net.mine_diver.unsafeevents.listener.EventListener;
 import net.minecraft.block.Block;
-import net.minecraft.client.Minecraft;
 import net.modificationstation.stationapi.api.client.event.texture.TextureRegisterEvent;
 import net.modificationstation.stationapi.api.client.texture.atlas.Atlases;
 import net.modificationstation.stationapi.api.client.texture.atlas.ExpandableAtlas;
@@ -29,7 +28,7 @@ public class TextureParityHelper {
 
     public static void applyParity() {
         ExpandableAtlas terrain = Atlases.getTerrain();
-        if ((ProtocolVersionManager.getVersion().isBukkitClient() || ProtocolVersionManager.isBefore(ProtocolVersion.BETA_14)) && Multiproto.config.textureParity) {
+        if (Multiproto.config.textureParity && ProtocolVersionManager.isBeforeOrBukkitClient(ProtocolVersion.BETA_14)) {
             Block.BRICKS.textureId = terrain.addTexture(Multiproto.NAMESPACE.id("block/bricks")).index;
             Block.COBBLESTONE.textureId = terrain.addTexture(Multiproto.NAMESPACE.id("block/cobblestone")).index;
             slabSideTextures[0] = terrain.addTexture(Multiproto.NAMESPACE.id("block/smooth_stone_slab_side")).index;
@@ -40,7 +39,7 @@ public class TextureParityHelper {
             Block.BRICKS.textureId = 7;
             Block.COBBLESTONE.textureId = 16;
         }
-        if ((ProtocolVersionManager.getVersion().isBukkitClient() || ProtocolVersionManager.isBefore(ProtocolVersion.BETA_9)) && Multiproto.config.textureParity) {
+        if (Multiproto.config.textureParity && ProtocolVersionManager.isBeforeOrBukkitClient(ProtocolVersion.BETA_9)) {
             Block.REDSTONE_WIRE.textureId = redstoneWireTextures[0] = terrain.addTexture(Multiproto.NAMESPACE.id("block/redstone_dust_cross")).index;
             terrain.addTexture(Multiproto.NAMESPACE.id("block/redstone_dust_line"));
             redstoneWireTextures[1] = terrain.addTexture(Multiproto.NAMESPACE.id("block/redstone_dust_cross_on")).index;

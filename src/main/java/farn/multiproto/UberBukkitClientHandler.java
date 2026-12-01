@@ -23,11 +23,11 @@ public class UberBukkitClientHandler {
     @EventListener
     public void registerTextures(TextureRegisterEvent event) {
         ExpandableAtlas terrain = Atlases.getTerrain();
-        storageTexture[0] = terrain.addTexture(Multiproto.NAMESPACE.id("block/steelBottom")).index;
-        storageTexture[1] = terrain.addTexture(Multiproto.NAMESPACE.id("block/steelSide")).index;
-        storageTexture[2] = terrain.addTexture(Multiproto.NAMESPACE.id("block/goldBottom")).index;
-        storageTexture[3] = terrain.addTexture(Multiproto.NAMESPACE.id("block/goldSide")).index;
-        storageTexture[4] = terrain.addTexture(Multiproto.NAMESPACE.id("block/diamondBottom")).index;
-        storageTexture[5] = terrain.addTexture(Multiproto.NAMESPACE.id("block/diamondSide")).index;
+        storageTexture[0] = terrain.addTexture(Multiproto.NAMESPACE.id("block/storage/steelBottom")).index;
+        storageTexture[1] = terrain.addTexture(Multiproto.NAMESPACE.id("block/storage/steelSide")).index;
+        storageTexture[2] = terrain.addTexture(Multiproto.NAMESPACE.id("block/storage/goldBottom")).index;
+        storageTexture[3] = terrain.addTexture(Multiproto.NAMESPACE.id("block/storage/goldSide")).index;
+        storageTexture[4] = terrain.addTexture(Multiproto.NAMESPACE.id("block/storage/diamondBottom")).index;
+        storageTexture[5] = terrain.addTexture(Multiproto.NAMESPACE.id("block/storage/diamondSide")).index;
     }
 }
