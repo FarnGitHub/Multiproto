@@ -1,6 +1,6 @@
-package farn.multiproto.mixin;
+package com.github.zr0n1.multiproto.mixin.uberbukkit.a126;
 
-import farn.multiproto.packet63.DiggingHandler;
+import com.github.zr0n1.multiproto.uberbukkit.a126.DiggingHandler;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.render.GameRenderer;
 import org.spongepowered.asm.mixin.Mixin;

@@ -1,8 +1,8 @@
-package farn.multiproto.mixin.a112;
+package com.github.zr0n1.multiproto.mixin.uberbukkit.a112;
 
 import com.github.zr0n1.multiproto.Multiproto;
+import com.github.zr0n1.multiproto.parity.optional.TextureParityHelper;
 import com.github.zr0n1.multiproto.protocol.ProtocolVersionManager;
-import farn.multiproto.UberBukkitClientHandler;
 import net.minecraft.block.Block;
 import net.minecraft.block.OreStorageBlock;
 import net.minecraft.block.material.Material;
@@ -22,7 +22,7 @@ public abstract class StorageBlockMixin extends Block {
     private void applyOreStorageBlockTexture(int side, CallbackInfoReturnable<Integer> cir) {
         if(Multiproto.config.textureParity && ProtocolVersionManager.isA112() && side != 1) {
             int texture = (this.textureId - 22) * 2 + (side == 0 ? 0 : 1);
-            cir.setReturnValue(UberBukkitClientHandler.storageTexture[texture % 6]);
+            cir.setReturnValue(TextureParityHelper.storageTexture[texture % 6]);
         }
     }
 }

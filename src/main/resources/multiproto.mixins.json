@@ -24,7 +24,10 @@
     "parity.item.ToolItemAccessor",
     "parity.optional.block.FurnaceBlockTextureMixin",
     "parity.optional.block.RedstoneWireBlockTextureMixin",
-    "parity.optional.block.SlabBlockTextureMixin"
+    "parity.optional.block.SlabBlockTextureMixin",
+    "uberbukkit.a112.OverWorldDimensionMixin",
+    "uberbukkit.a112.DimensionStubMixin",
+    "uberbukkit.a112.StorageBlockMixin"
   ],
   "client": [
     "gui.MultiplayerScreenMixin",
@@ -42,7 +45,8 @@
     "parity.optional.gui.InGameHudVersionTextMixin",
     "parity.render.block.RedstoneDustTintRendererMixin",
     "parity.render.entity.LivingEntityNameRendererMixin",
-    "parity.render.entity.PlayerEntityNameRendererMixin"
+    "parity.render.entity.PlayerEntityNameRendererMixin",
+    "uberbukkit.a126.GameRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

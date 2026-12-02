@@ -1,7 +1,7 @@
-package farn.multiproto.mixin.a112;
+package com.github.zr0n1.multiproto.mixin.uberbukkit.a112;
 
 import com.github.zr0n1.multiproto.protocol.ProtocolVersionManager;
-import farn.multiproto.biome.AlphaBiomeSource;
+import com.github.zr0n1.multiproto.uberbukkit.a112.AlphaBiomeSource;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.dimension.OverworldDimension;
 import org.spongepowered.asm.mixin.Mixin;

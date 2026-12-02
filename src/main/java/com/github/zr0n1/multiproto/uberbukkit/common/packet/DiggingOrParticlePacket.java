@@ -1,8 +1,7 @@
-package farn.multiproto.packet;
+package com.github.zr0n1.multiproto.uberbukkit.common.packet;
 
-import com.github.zr0n1.multiproto.protocol.ProtocolVersion;
 import com.github.zr0n1.multiproto.protocol.ProtocolVersionManager;
-import farn.multiproto.packet63.DiggingHandler;
+import com.github.zr0n1.multiproto.uberbukkit.a126.DiggingHandler;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.NetworkHandler;
@@ -12,7 +11,7 @@ import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
 
-public class Packet63Packet extends Packet {
+public class DiggingOrParticlePacket extends Packet {
 	public int x;
 	public int y;
 	public int z;

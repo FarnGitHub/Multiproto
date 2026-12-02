@@ -1,4 +1,4 @@
-package farn.multiproto.mixin.a112;
+package com.github.zr0n1.multiproto.mixin.uberbukkit.a112;
 
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.biome.source.BiomeSource;

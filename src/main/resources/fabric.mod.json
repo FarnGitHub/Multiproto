@@ -18,7 +18,7 @@
     "stationapi:event_bus_client": [
       "com.github.zr0n1.multiproto.Multiproto",
       "com.github.zr0n1.multiproto.parity.optional.TextureParityHelper",
-      "farn.multiproto.UberBukkitClientHandler"
+      "com.github.zr0n1.multiproto.uberbukkit.common.UberBukkitPacketListener"
     ],
     "gcapi3": [
       "com.github.zr0n1.multiproto.Multiproto"
@@ -28,8 +28,7 @@
     ]
   },
   "mixins": [
-    "multiproto.mixins.json",
-    "multiproto.apclient.mixin.json"
+    "multiproto.mixins.json"
   ],
   "depends": {
     "minecraft": "1.0.0-beta.7.3",

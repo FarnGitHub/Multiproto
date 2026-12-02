@@ -1,4 +1,4 @@
-package farn.multiproto.biome;
+package com.github.zr0n1.multiproto.uberbukkit.a112;
 
 import net.minecraft.world.biome.source.FixedBiomeSource;
 

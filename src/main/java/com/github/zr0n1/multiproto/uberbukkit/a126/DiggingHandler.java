@@ -1,7 +1,7 @@
-package farn.multiproto.packet63;
+package com.github.zr0n1.multiproto.uberbukkit.a126;
 
 import com.github.zr0n1.multiproto.Multiproto;
-import farn.multiproto.packet.Packet63Packet;
+import com.github.zr0n1.multiproto.uberbukkit.common.packet.DiggingOrParticlePacket;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.Minecraft;
 import net.minecraft.util.hit.HitResult;
@@ -13,13 +13,13 @@ import java.util.HashMap;
 
 public class DiggingHandler {
 
-    public static HashMap<BlockPos, Packet63Packet> mpDigging = new HashMap<>();
+    public static HashMap<BlockPos, DiggingOrParticlePacket> mpDigging = new HashMap<>();
 
     public static void render(Minecraft mc) {
         if (!mpDigging.isEmpty()) {
             ArrayList<BlockPos> col = new ArrayList<>(mpDigging.keySet());
             for (BlockPos key : col) {
-                Packet63Packet packet = mpDigging.get(key);
+                DiggingOrParticlePacket packet = mpDigging.get(key);
 
                 if (packet.timestamp + 1000L < System.currentTimeMillis() || mc.world.getBlockId(packet.x, packet.y, packet.z) == 0 || mc.player.getSquaredDistance(packet.x, packet.y, packet.z) > 64D) {
                     mpDigging.remove(key);
@@ -34,7 +34,7 @@ public class DiggingHandler {
         }
     }
 
-    public static void handle(Packet63Packet packet) {
+    public static void handle(DiggingOrParticlePacket packet) {
         if(!Multiproto.config.blockBreaking) return;
 
         @SuppressWarnings("deprecation")

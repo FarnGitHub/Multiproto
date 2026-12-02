@@ -1,4 +1,4 @@
-package farn.multiproto.biome;
+package com.github.zr0n1.multiproto.uberbukkit.a112;
 
 import com.github.zr0n1.multiproto.Multiproto;
 import net.minecraft.client.color.world.FoliageColors;

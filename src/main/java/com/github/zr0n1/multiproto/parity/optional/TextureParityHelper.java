@@ -3,7 +3,6 @@ package com.github.zr0n1.multiproto.parity.optional;
 import com.github.zr0n1.multiproto.Multiproto;
 import com.github.zr0n1.multiproto.protocol.ProtocolVersion;
 import com.github.zr0n1.multiproto.protocol.ProtocolVersionManager;
-import farn.multiproto.biome.AlphaBiomeSource;
 import net.mine_diver.unsafeevents.listener.EventListener;
 import net.minecraft.block.Block;
 import net.modificationstation.stationapi.api.client.event.texture.TextureRegisterEvent;
@@ -20,6 +19,10 @@ public class TextureParityHelper {
      * cross off, cross on
      */
     private static final int[] redstoneWireTextures = new int[2];
+    /**
+     * a1.1.2_01 side and bottom texture ore storage block
+     */
+    public static int[] storageTexture = new int[6];
 
     @EventListener
     public void registerTextures(TextureRegisterEvent event) {
@@ -46,6 +49,14 @@ public class TextureParityHelper {
             terrain.addTexture(Multiproto.NAMESPACE.id("block/redstone_dust_line_on"));
         } else {
             Block.REDSTONE_WIRE.textureId = 164;
+        }
+        if(Multiproto.config.textureParity && ProtocolVersionManager.isA112()){
+            storageTexture[0] = terrain.addTexture(Multiproto.NAMESPACE.id("block/storage/steelBottom")).index;
+            storageTexture[1] = terrain.addTexture(Multiproto.NAMESPACE.id("block/storage/steelSide")).index;
+            storageTexture[2] = terrain.addTexture(Multiproto.NAMESPACE.id("block/storage/goldBottom")).index;
+            storageTexture[3] = terrain.addTexture(Multiproto.NAMESPACE.id("block/storage/goldSide")).index;
+            storageTexture[4] = terrain.addTexture(Multiproto.NAMESPACE.id("block/storage/diamondBottom")).index;
+            storageTexture[5] = terrain.addTexture(Multiproto.NAMESPACE.id("block/storage/diamondSide")).index;
         }
         Multiproto.LOGGER.info("Registered version parity textures");
     }
