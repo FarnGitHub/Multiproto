@@ -22,15 +22,11 @@ public class ProtocolVersionScreen extends Screen {
     private final Screen parent;
     private final ServerData server;
     private final List<ProtocolVersion> versions;
-    //private final List<ProtocolVersion> alphaVersions;
-    //private final List<ProtocolVersion> betaVersions;
 
     public ProtocolVersionScreen(Screen parent, ServerData server) {
         this.parent = parent;
         this.server = server;
         this.versions = ProtocolVersion.PROTOCOL_VERSIONS.stream().sorted(Comparator.reverseOrder()).toList();
-        //this.alphaVersions = ProtocolVersion.ALPHA_PROTOCOL_VERSIONS.stream().sorted(Comparator.reverseOrder()).toList();
-        //this.betaVersions = ProtocolVersion.BETA_PROTOCOL_VERSIONS.stream().sorted(Comparator.reverseOrder()).toList();
     }
 
     public ProtocolVersionScreen(Screen parent) {
@@ -41,18 +37,8 @@ public class ProtocolVersionScreen extends Screen {
         return lastServerVersion != null ? lastServerVersion : ProtocolVersionManager.getLastVersion();
     }
 
+    @SuppressWarnings("unchecked")
     public void init() {
-        /* alpha not implemented
-        for(int i = 0; i < alphaVersions.size(); i++) {
-            ProtocolVersion a = alphaVersions.get(i);
-            ButtonWidget button = new ButtonWidget(versions.indexOf(a), (i % 2 == 0) ? width / 2 - 184 : width / 2 + 4,
-                    height / 4 - 24 + 12 * (i - i % 2), 180, 20, a.nameRange(false));
-            if(i == alphaVersions.size() - 1 && i % 2 == 0) button.x = width / 2 - 90;
-            button.visible = false;
-            button.active = false;
-            buttons.add(button);
-        }
-         */
         for (ProtocolVersion version : versions) {
             int i = versions.indexOf(version);
             int size = versions.size();
@@ -65,7 +51,6 @@ public class ProtocolVersionScreen extends Screen {
         }
         buttons.add(new ButtonWidget(100, width / 2 - 100, ((ButtonWidget) buttons.get(versions.size() - 1)).y + 36,
                 I18n.getTranslation("gui.cancel")));
-//        buttons.add(new ButtonWidget(101, width / 2 - 100, height / 4 + 120 - 36, "Change page"));
     }
 
     @Override

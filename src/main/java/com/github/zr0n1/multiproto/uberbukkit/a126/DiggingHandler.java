@@ -6,6 +6,7 @@ import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.Minecraft;
 import net.minecraft.util.hit.HitResult;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.Vec3d;
 import org.lwjgl.opengl.GL11;
 
 import java.util.ArrayList;
@@ -27,7 +28,7 @@ public class DiggingHandler {
                 }
 
                 GL11.glDisable(GL11.GL_ALPHA_TEST);
-                HitResult mop = new HitResult(packet.x, packet.y, packet.z, packet.face, null);
+                HitResult mop = new HitResult(packet.x, packet.y, packet.z, packet.face, Vec3d.createCached(packet.x, packet.y, packet.z));
                 mc.worldRenderer.renderBlockOutline(mc.player, mop, 0, null, packet.progress);
                 GL11.glEnable(GL11.GL_ALPHA_TEST);
             }

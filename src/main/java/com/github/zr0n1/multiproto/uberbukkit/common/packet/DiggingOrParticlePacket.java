@@ -26,8 +26,6 @@ public class DiggingOrParticlePacket extends Packet {
 	public float velocityScale;
 	public int count;
 
-	private final boolean isA112 = ProtocolVersionManager.isA112();
-
 	public void read(DataInputStream stream) {
         try {
             this.readImpl(stream);
@@ -37,7 +35,7 @@ public class DiggingOrParticlePacket extends Packet {
     }
 
 	private void readImpl(DataInputStream stream) throws IOException {
-		if(isA112) {
+		if(ProtocolVersionManager.isA112()) {
 			this.type = readString(stream, 64);
 			this.x = Float.floatToIntBits(stream.readFloat());
 			this.y = Float.floatToIntBits(stream.readFloat());
@@ -61,7 +59,7 @@ public class DiggingOrParticlePacket extends Packet {
 	}
 
 	public void apply(NetworkHandler var1) {
-		if(isA112) {
+		if(ProtocolVersionManager.isA112()) {
 			float x = Float.intBitsToFloat(this.x);
 			float y = Float.intBitsToFloat(this.y);
 			float z = Float.intBitsToFloat(this.z);
@@ -82,6 +80,6 @@ public class DiggingOrParticlePacket extends Packet {
 	}
 
 	public int size() {
-		return isA112 ? 36 : 17;
+		return ProtocolVersionManager.isA112() ? type.length() + 36 : 17;
 	}
 }

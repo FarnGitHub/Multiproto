@@ -2,6 +2,8 @@ package com.github.zr0n1.multiproto.mixin.network.player;
 
 import com.github.zr0n1.multiproto.protocol.ProtocolVersion;
 import com.github.zr0n1.multiproto.protocol.ProtocolVersionManager;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.network.ClientNetworkHandler;
 import net.minecraft.client.network.MultiplayerClientPlayerEntity;
@@ -12,7 +14,6 @@ import net.minecraft.network.packet.play.EntityAnimationPacket;
 import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 
 @Mixin(MultiplayerClientPlayerEntity.class)
 public abstract class MultiplayerClientPlayerEntitySneakingMixin extends ClientPlayerEntity {
@@ -21,21 +22,21 @@ public abstract class MultiplayerClientPlayerEntitySneakingMixin extends ClientP
         super(minecraft, world, session, dimensionId);
     }
 
-    @Redirect(method = "method_1922", at = @At(value = "INVOKE",
+    @WrapOperation(method = "method_1922", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/client/network/ClientNetworkHandler;sendPacket(Lnet/minecraft/network/packet/Packet;)V",
             ordinal = 0))
-    private void redirectSendStartSneakingPacket(ClientNetworkHandler handler, Packet packet) {
+    private void redirectSendStartSneakingPacket(ClientNetworkHandler handler, Packet packet, Operation<Void> original) {
         if (ProtocolVersionManager.isBefore(ProtocolVersion.BETA_8))
-            handler.sendPacket(new EntityAnimationPacket(this, 104));
-        else handler.sendPacket(packet);
+            original.call(handler, new EntityAnimationPacket(this, 104));
+        else original.call(handler, packet);
     }
 
-    @Redirect(method = "method_1922", at = @At(value = "INVOKE",
+    @WrapOperation(method = "method_1922", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/client/network/ClientNetworkHandler;sendPacket(Lnet/minecraft/network/packet/Packet;)V",
             ordinal = 1))
-    private void redirectSendStopSneakingPacket(ClientNetworkHandler handler, Packet packet) {
+    private void redirectSendStopSneakingPacket(ClientNetworkHandler handler, Packet packet, Operation<Void> original) {
         if (ProtocolVersionManager.isBefore(ProtocolVersion.BETA_8))
-            handler.sendPacket(new EntityAnimationPacket(this, 105));
-        else handler.sendPacket(packet);
+            original.call(handler, new EntityAnimationPacket(this, 105));
+        else original.call(handler, packet);
     }
 }

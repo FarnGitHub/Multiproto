@@ -18,12 +18,13 @@ import java.util.Map;
 
 public class RecipeParityHelper {
 
-    public static List vanillaCraftingRecipes = new ArrayList();
-    public static Map vanillaSmeltingRecipes = new HashMap();
+    public static List<CraftingRecipe> vanillaCraftingRecipes = new ArrayList<>();
+    public static Map<Object, ItemStack> vanillaSmeltingRecipes = new HashMap<>();
 
     /**
      * Handles recipe changes between versions.
      */
+    @SuppressWarnings("unchecked")
     public static void applyParity() {
         CraftingRecipeManager.getInstance().getRecipes().clear();
         CraftingRecipeManager.getInstance().getRecipes().addAll(vanillaCraftingRecipes);
@@ -79,6 +80,7 @@ public class RecipeParityHelper {
     public static void removeBefore(ProtocolVersion target, ItemStack... outputs) {
         if (ProtocolVersionManager.isBeforeOrBukkitClient(target)) {
             for (ItemStack output : outputs) {
+                //noinspection unchecked
                 CraftingRecipeManager.getInstance().getRecipes().removeIf(r -> ((CraftingRecipe) r).getOutput().equals(output));
             }
         }

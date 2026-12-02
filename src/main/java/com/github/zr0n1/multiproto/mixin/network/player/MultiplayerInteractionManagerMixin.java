@@ -2,6 +2,8 @@ package com.github.zr0n1.multiproto.mixin.network.player;
 
 import com.github.zr0n1.multiproto.protocol.ProtocolVersion;
 import com.github.zr0n1.multiproto.protocol.ProtocolVersionManager;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.ref.LocalBooleanRef;
 import net.minecraft.block.Block;
@@ -17,7 +19,6 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.Slice;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
@@ -47,9 +48,6 @@ public abstract class MultiplayerInteractionManagerMixin extends InteractionMana
     public MultiplayerInteractionManagerMixin(Minecraft minecraft) {
         super(minecraft);
     }
-
-    @Shadow
-    public abstract void attackBlock(int i, int j, int k, int l);
 
     @Inject(method = "clickSlot", at = @At("HEAD"))
     private void disableShiftClick(CallbackInfoReturnable<ItemStack> cir, @Local(argsOnly = true) LocalBooleanRef shift) {
@@ -95,22 +93,22 @@ public abstract class MultiplayerInteractionManagerMixin extends InteractionMana
         }
     }
 
-    @Redirect(method = "processBlockBreakingAction", at = @At(value = "FIELD", target = "Lnet/minecraft/client/MultiplayerInteractionManager;breakingBlock:Z",
+    @WrapOperation(method = "processBlockBreakingAction", at = @At(value = "FIELD", target = "Lnet/minecraft/client/MultiplayerInteractionManager;breakingBlock:Z",
             opcode = Opcodes.PUTFIELD), slice = @Slice(from = @At(value = "INVOKE", target = "Lnet/minecraft/world/World;getBlockId(III)I")))
-    private void redirectPutField_2615(MultiplayerInteractionManager instance, boolean b) {
-        if (!ProtocolVersionManager.isBefore(ProtocolVersion.BETA_9)) breakingBlock = b;
+    private void redirectPutField_2615(MultiplayerInteractionManager instance, boolean b, Operation<Void> original) {
+        if (!ProtocolVersionManager.isBefore(ProtocolVersion.BETA_9)) original.call(instance, b);
     }
 
-    @Redirect(method = "processBlockBreakingAction", at = @At(value = "INVOKE",
+    @WrapOperation(method = "processBlockBreakingAction", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/client/network/ClientNetworkHandler;sendPacket(Lnet/minecraft/network/packet/Packet;)V"),
             slice = @Slice(from = @At(value = "FIELD", target = "Lnet/minecraft/client/MultiplayerInteractionManager;breakingBlock:Z",
                     opcode = Opcodes.PUTFIELD, ordinal = 1)))
-    private void redirectSendStopMiningPacket(ClientNetworkHandler handler, Packet packet) {
+    private void redirectSendStopMiningPacket(ClientNetworkHandler handler, Packet packet, Operation<Void> original) {
         if (!ProtocolVersionManager.isBefore(ProtocolVersion.BETA_9)) handler.sendPacket(packet);
     }
 
-    @Redirect(method = "processBlockBreakingAction", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/MultiplayerInteractionManager;attackBlock(IIII)V"))
-    private void redirectStartMiningInSendMining(MultiplayerInteractionManager manager, int i, int j, int k, int l) {
+    @WrapOperation(method = "processBlockBreakingAction", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/MultiplayerInteractionManager;attackBlock(IIII)V"))
+    private void redirectStartMiningInSendMining(MultiplayerInteractionManager manager, int i, int j, int k, int l, Operation<Void> original) {
         if (ProtocolVersionManager.isBefore(ProtocolVersion.BETA_9)) {
             blockBreakingProgress = 0.0F;
             lastBlockBreakingProgress = 0.0F;
@@ -119,7 +117,7 @@ public abstract class MultiplayerInteractionManagerMixin extends InteractionMana
             breakingPosY = j;
             breakingPosZ = k;
         } else {
-            attackBlock(i, j, k, l);
+            original.call(manager, i, j, k, l);
         }
     }
 }

@@ -22,14 +22,14 @@ public abstract class RedstoneWireBlockTextureMixin extends Block {
 
     @Inject(method = "getTexture", at = @At("HEAD"), cancellable = true)
     private void applyTextureParity(int side, int meta, CallbackInfoReturnable<Integer> cir) {
-        if (ProtocolVersionManager.isBefore(ProtocolVersion.BETA_9) && Multiproto.config.textureParity) {
+        if (Multiproto.config.parity.textureParity && ProtocolVersionManager.isBeforeOrBukkitClient(ProtocolVersion.BETA_9)) {
             cir.setReturnValue(meta > 0 ? TextureParityHelper.getRedstoneWireTexture(1) : TextureParityHelper.getRedstoneWireTexture(0));
         }
     }
 
     @Inject(method = "getColorMultiplier", at = @At("HEAD"), cancellable = true)
     private void applyTextureColorParity(BlockView blockView, int x, int y, int z, CallbackInfoReturnable<Integer> cir) {
-        if ((ProtocolVersionManager.getVersion().isBukkitClient() || ProtocolVersionManager.isBefore(ProtocolVersion.BETA_11)) && Multiproto.config.textureParity) {
+        if (Multiproto.config.parity.textureParity && ProtocolVersionManager.isBeforeOrBukkitClient(ProtocolVersion.BETA_11)) {
             cir.setReturnValue(super.getColorMultiplier(blockView, x, y, z));
         }
     }

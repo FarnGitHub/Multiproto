@@ -24,6 +24,7 @@ public class TextureParityHelper {
      */
     public static int[] storageTexture = new int[6];
 
+    @SuppressWarnings("unused")
     @EventListener
     public void registerTextures(TextureRegisterEvent event) {
         applyParity();
@@ -31,7 +32,7 @@ public class TextureParityHelper {
 
     public static void applyParity() {
         ExpandableAtlas terrain = Atlases.getTerrain();
-        if (Multiproto.config.textureParity && ProtocolVersionManager.isBeforeOrBukkitClient(ProtocolVersion.BETA_14)) {
+        if (Multiproto.config.parity.textureParity && ProtocolVersionManager.isBeforeOrBukkitClient(ProtocolVersion.BETA_14)) {
             Block.BRICKS.textureId = terrain.addTexture(Multiproto.NAMESPACE.id("block/bricks")).index;
             Block.COBBLESTONE.textureId = terrain.addTexture(Multiproto.NAMESPACE.id("block/cobblestone")).index;
             slabSideTextures[0] = terrain.addTexture(Multiproto.NAMESPACE.id("block/smooth_stone_slab_side")).index;
@@ -42,7 +43,7 @@ public class TextureParityHelper {
             Block.BRICKS.textureId = 7;
             Block.COBBLESTONE.textureId = 16;
         }
-        if (Multiproto.config.textureParity && ProtocolVersionManager.isBeforeOrBukkitClient(ProtocolVersion.BETA_9)) {
+        if (Multiproto.config.parity.textureParity && ProtocolVersionManager.isBeforeOrBukkitClient(ProtocolVersion.BETA_9)) {
             Block.REDSTONE_WIRE.textureId = redstoneWireTextures[0] = terrain.addTexture(Multiproto.NAMESPACE.id("block/redstone_dust_cross")).index;
             terrain.addTexture(Multiproto.NAMESPACE.id("block/redstone_dust_line"));
             redstoneWireTextures[1] = terrain.addTexture(Multiproto.NAMESPACE.id("block/redstone_dust_cross_on")).index;
@@ -50,7 +51,7 @@ public class TextureParityHelper {
         } else {
             Block.REDSTONE_WIRE.textureId = 164;
         }
-        if(Multiproto.config.textureParity && ProtocolVersionManager.isA112()){
+        if(Multiproto.config.parity.textureParity && ProtocolVersionManager.isA112()){
             storageTexture[0] = terrain.addTexture(Multiproto.NAMESPACE.id("block/storage/steelBottom")).index;
             storageTexture[1] = terrain.addTexture(Multiproto.NAMESPACE.id("block/storage/steelSide")).index;
             storageTexture[2] = terrain.addTexture(Multiproto.NAMESPACE.id("block/storage/goldBottom")).index;

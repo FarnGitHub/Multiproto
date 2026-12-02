@@ -10,11 +10,12 @@ import net.fabricmc.loader.api.FabricLoader;
 
 import java.io.*;
 
+@SuppressWarnings("CallToPrintStackTrace")
 public final class ProtocolVersionManager {
 
     private static ProtocolVersion version = ProtocolVersion.BETA_14;
     private static ProtocolVersion lastVersion;
-    private static File configDir = new File(FabricLoader.getInstance().getConfigDir().toFile(), "multiproto");
+    private static final File configDir = new File(FabricLoader.getInstance().getConfigDir().toFile(), "multiproto");
 
     public static ProtocolVersion getVersion() {
         return version;
@@ -77,6 +78,7 @@ public final class ProtocolVersionManager {
     }
 
     static {
+        //noinspection ResultOfMethodCallIgnored
         configDir.mkdirs();
     }
 }
