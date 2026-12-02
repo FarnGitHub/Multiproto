@@ -4,7 +4,16 @@ import net.glasslauncher.mods.gcapi3.api.ConfigEntry;
 
 public class Config {
 
-    @ConfigCategory(name = "Parity")
+    @ConfigEntry(name="Show protocol", description = "Show Version Protocol in F3 Debug Screen")
+    public Boolean showProtocol = true;
+
+    @ConfigEntry(name="Protocol Y position", description = "Y Position of Protocol Text in F3 Debug Screen", minValue = Integer.MIN_VALUE, maxValue = Integer.MAX_VALUE)
+    public Integer protocolYPos = 116;
+
+    @ConfigEntry(name = "Custom version name", description = "Shows custom version name on HUD")
+    public String customVersionName = "";
+
+    @ConfigCategory(name = "Parity Config")
     public ParityConfig parity = new ParityConfig();
 
     public static class ParityConfig {
@@ -24,18 +33,15 @@ public class Config {
         public Boolean translationParity = true;
     }
 
-    @ConfigEntry(name="show protocol", description = "Show Version Protocol in F3 Debug Screen")
-    public Boolean showProtocol = true;
+    @ConfigCategory(name = "UberBukkit Config")
+    public UberBukkitConfig uberbukkit = new UberBukkitConfig();
 
-    @ConfigEntry(name="Protocol Y position", description = "Y Position of Protocol Text in F3 Debug Screen")
-    public Integer protocolYPos = 116;
+    public static class UberBukkitConfig {
 
-    @ConfigEntry(name = "Custom version name", description = "Shows custom version name on HUD")
-    public String customVersionName = "";
+        @ConfigEntry(name = "Server side sound", description = "Make client play sound based on what server say")
+        public Boolean play62Sound = false;
 
-    @ConfigEntry(name = "Server side sound (UberBukkit Only)", description = "Make client play sound based on what server say")
-    public Boolean play62Sound = false;
-
-    @ConfigEntry(name = "Server side block breaking (UberBukkit a1.2.6 Only)", description = "Visible Block breaking from other player")
-    public Boolean blockBreaking = false;
+        @ConfigEntry(name = "Server side block breaking particle (a1.2.6 Only)", description = "Visible Block breaking from other player")
+        public Boolean blockBreaking = false;
+    }
 }

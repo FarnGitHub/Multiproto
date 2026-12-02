@@ -12,13 +12,13 @@ public class AlphaBiome extends Biome {
 
     public AlphaBiome() {
         this.setLeavesColor((source, x, z) ->
-                Multiproto.config.textureParity ?
+                Multiproto.config.parity.textureParity ?
                         ALPHA_FOLIAGE_COLOR :
                         FoliageColors.getColor(1.0, 0.5)
 
         );
         this.setGrassColorProvider((source, x, z) ->
-                Multiproto.config.textureParity ?
+                Multiproto.config.parity.textureParity ?
                         ALPHA_GRASS_COLOR :
                         GrassColors.getColor(1.0, 0.5)
         );

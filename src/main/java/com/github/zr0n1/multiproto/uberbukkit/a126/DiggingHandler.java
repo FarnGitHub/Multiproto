@@ -36,7 +36,7 @@ public class DiggingHandler {
     }
 
     public static void handle(DiggingOrParticlePacket packet) {
-        if(!Multiproto.config.blockBreaking) return;
+        if(!Multiproto.config.uberbukkit.blockBreaking) return;
 
         @SuppressWarnings("deprecation")
         Minecraft mc = (Minecraft) FabricLoader.getInstance().getGameInstance();

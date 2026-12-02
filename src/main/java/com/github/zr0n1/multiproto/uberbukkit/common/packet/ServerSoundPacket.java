@@ -34,7 +34,7 @@ public class ServerSoundPacket extends Packet {
 	}
 
 	public void apply(NetworkHandler stream) {
-		if(Multiproto.config.play62Sound)
+		if(Multiproto.config.uberbukkit.play62Sound)
 			PlayerHelper.getPlayerFromGame().world.playSound(x, y, z, sound, volume, pitch);
 	}
 

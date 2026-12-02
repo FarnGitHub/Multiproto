@@ -20,7 +20,7 @@ public abstract class StorageBlockMixin extends Block {
 
     @Inject(method="getTexture", at = @At("HEAD"), cancellable = true)
     private void applyOreStorageBlockTexture(int side, CallbackInfoReturnable<Integer> cir) {
-        if(Multiproto.config.textureParity && ProtocolVersionManager.isA112() && side != 1) {
+        if(Multiproto.config.parity.textureParity && ProtocolVersionManager.isA112() && side != 1) {
             int texture = (this.textureId - 22) * 2 + (side == 0 ? 0 : 1);
             cir.setReturnValue(TextureParityHelper.storageTexture[texture % 6]);
         }

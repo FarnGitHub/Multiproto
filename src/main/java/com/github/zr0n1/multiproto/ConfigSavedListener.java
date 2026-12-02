@@ -15,7 +15,8 @@ public class ConfigSavedListener implements PreConfigSavedListener {
 
     private void doReload(GlassYamlFile oldValues, GlassYamlFile newValues) {
         //noinspection deprecation
-        Minecraft mc = (Minecraft) FabricLoader.getInstance().getGameInstance();
+        Object inst = FabricLoader.getInstance().getGameInstance();
+        if(!(inst instanceof Minecraft mc)) return;
         boolean textureParityA = oldValues.getBoolean("textureParity", true);
         boolean textureParityB = newValues.getBoolean("textureParity", false);
         boolean lightingParityA = oldValues.getBoolean("lightingParity", true);
